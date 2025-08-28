@@ -1,0 +1,19 @@
+{
+  "properties": [
+    {
+      "name": "security.whitelist.ips",
+      "type": "java.util.List<java.lang.String>",
+      "description": "허용할 IP 화이트리스트"
+    },
+    {
+      "name": "security.whitelist.origins",
+      "type": "java.util.List<java.lang.String>",
+      "description": "허용할 Origin 화이트리스트"
+    },
+    {
+      "name": "jwt.secret",
+      "type": "java.util.List<java.lang.String>",
+      "description": "허용할 Origin 화이트리스트"
+    }
+  ]
+}

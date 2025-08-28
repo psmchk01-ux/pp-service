@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="pp-service.mapper.MemberMapper">
+    <resultMap id="MemberResultMap" type="pp-service.domain.Member">
+        <id property="memberIdx" column="member_idx"/>
+        <result property="partnerIdx" column="partner_idx"/>
+        <result property="memberId" column="member_id"/>
+        <result property="passwd" column="passwd"/>
+        <result property="mname" column="mname"/>
+        <result property="email" column="email"/>
+        <result property="phone" column="phone"/>
+        <result property="nickname" column="nickname"/>
+        <result property="memberType" column="member_type"/>
+        <result property="social" column="social"/>
+        <result property="ci" column="ci"/>
+        <result property="createdBy" column="created_by"/>
+        <result property="updatedBy" column="updated_by"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+        <result property="status" column="status"/>
+    </resultMap>
+
+    <!-- 회원 상세 조회 (by memberId) -->
+    <select id="selectByMemberId" resultMap="MemberResultMap">
+        SELECT * FROM member WHERE member_id = #{memberId}
+    </select>
+
+    <!-- 회원 상세 조회 (by memberIdx) -->
+    <select id="selectByMemberIdx" resultMap="MemberResultMap">
+        SELECT * FROM member WHERE member_idx = #{memberIdx}
+    </select>
+
+    <!-- 회원 전체 조회 -->
+    <select id="selectAll" resultMap="MemberResultMap">
+        SELECT * FROM member
+    </select>
+
+    <!-- 회원 아이디 조회 (by memberIdx) -->
+    <select id="selectIdByIdx" resultType="String" parameterType="Long">
+        SELECT member_id
+        FROM member
+        WHERE member_idx = #{memberIdx}
+    </select>
+
+    <!-- 회원 키 조회 (by memberId) -->
+    <select id="selectIdxById" resultType="Long" parameterType="String">
+        SELECT member_idx
+        FROM member
+        WHERE member_id = #{memberId}
+    </select>
+
+
+
+
+</mapper>

@@ -1,0 +1,62 @@
+spring:
+  datasource:
+    driver-class-name: org.mariadb.jdbc.Driver
+    url: jdbc:mariadb://localhost:3306/pp_db?useUnicode=true&characterEncoding=utf8mb4&serverTimezone=UTC
+    username: root
+    password: 1234
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 3
+
+server:
+  port: 18080
+  servlet:
+    context-path: /       # 이 애플리케이션의 루트 경로(/), http://localhost:8080/
+    encoding:
+      charset: UTF-8
+      force: true
+      force-response: true                # HTTP 응답의 문자 인코딩을 강제로 설정(콘솔창에서 응답 데이터의 한글이 깨지는 경우)
+    session:
+      timeout: 86400        # 세션 만료 1일
+      cookie:
+        secure: false        # 쿠키가 HTTPS 를 통해서만 전송 (개발환경에서는 false)
+        same-site: none      # 다른 사이트의 요청에도 쿠키 전송 가능 (strict : 크로스 사이트에서 요청시 쿠키 전송X, lax: 요청(GET) -> 쿠키 전송, 크로스 사이트 POST -> 전송하지 않음)
+
+security:
+  whitelist:
+    ips:
+      - "0.0.0.1"
+      - "0.0.0.2"
+    origins:
+      - "https://partner1.example.com"
+      - "https://partner2.example.com"
+
+jwt:
+  secret: "change-this-to-strong-secret-at-least-256bits"
+  issuer: ahakingceo@gmail.com
+  access-token-validity-seconds: 3600      # 1시간
+  refresh-token-validity-seconds: 1209600  # 14일
+
+
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  level:
+    root: WARN   # 기본적으로 WARN 이상만 출력, 하위 패키지는 개별 조정
+    org:
+      springframework:
+        boot:
+          autoconfigure: INFO   # 어떤 자동설정이 적용됐는지 확인
+        security: INFO         # Security 디버깅 (권한, 필터 체인 흐름 확인)
+        web: INFO               # DispatcherServlet 요청/응답 로깅
+        jdbc:
+          core: DEBUG           # JDBC PreparedStatement 바인딩 값 출력
+      hibernate:
+        SQL: DEBUG              # 실행되는 SQL 출력
+        type.descriptor.sql: INFO  # 실제 바인딩 값 출력 (개발에 유용)
+    com:
+      zaxxer.hikari.HikariConfig: INFO   # HikariCP 커넥션 풀 초기화 정보
+      zaxxer.hikari: INFO                # 커넥션 풀 상태
+      paysmpoint: INFO                  # 우리 도메인 로그는 상세 확인
+

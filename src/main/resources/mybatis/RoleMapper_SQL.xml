@@ -3,9 +3,9 @@
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="pp-service.mapper.RoleMapper">
+<mapper namespace="com.paysmpoint.ppservice.mapper.RoleMapper">
 
-    <resultMap id="RoleResultMap" type="pp-service.domain.Role">
+    <resultMap id="RoleResultMap" type="com.paysmpoint.ppservice.domain.Role">
         <id property="roleIdx" column="role_idx"/>
         <result property="roleUser" column="role_user"/>
         <result property="description" column="description"/>
@@ -30,13 +30,13 @@
     </select>
 
     <!-- Role 추가 -->
-    <insert id="insert" parameterType="pp-service.domain.Role" useGeneratedKeys="true" keyProperty="roleIdx">
+    <insert id="insert" parameterType="com.paysmpoint.ppservice.domain.Role" useGeneratedKeys="true" keyProperty="roleIdx">
         INSERT INTO role (role_user, description)
         VALUES (#{roleUser}, #{description})
     </insert>
 
     <!-- Role 수정 -->
-    <update id="update" parameterType="pp-service.domain.Role">
+    <update id="update" parameterType="com.paysmpoint.ppservice.domain.Role">
         UPDATE role
         SET role_user = #{roleUser},
             description = #{description}

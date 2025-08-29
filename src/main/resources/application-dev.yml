@@ -39,9 +39,9 @@ server:
 
 jwt:
   secret: "change-this-to-strong-secret-at-least-256bits"
-  issuer: ahakingceo@gmail.com
-  access-token-validity-seconds: 3600      # 1시간
-  refresh-token-validity-seconds: 1209600  # 14일
+  issuer: help@gmail.com
+  access-token-validity-minutes: 60      # 1시간
+  refresh-token-validity-minutes: 43200  # 30일
 
 
 

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>동의 완료</title>
+    <script>
+        const accessToken  = "[[${accessToken}]]";
+        const refreshToken = "[[${refreshToken}]]";
+
+        // 보안상 origin 제한 권장: const target = "https://partner1.example.com";
+        window.parent.postMessage({ type:"CONSENT_DONE", accessToken, refreshToken }, "*");
+
+    </script>
+    <style>body{font-family:sans-serif;padding:24px;text-align:center}</style>
+</head>
+<body>
+<h3>약관 동의가 완료되었습니다.</h3>
+<p>이 창을 닫고 결제를 계속 진행해주세요.</p>
+</body>
+</html>

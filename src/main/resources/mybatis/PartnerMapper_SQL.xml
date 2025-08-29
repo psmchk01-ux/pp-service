@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.paysmpoint.ppservice.mapper.PartnerMapper">
+
+    <!-- pcode로 partner_idx 조회 -->
+    <select id="selectIdxByPcode" resultType="int">
+        SELECT partner_idx
+        FROM partner
+        WHERE pcode = #{pcode}
+            LIMIT 1
+    </select>
+
+</mapper>

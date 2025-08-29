@@ -21,6 +21,9 @@ spring:
   main:
     allow-bean-definition-overriding: true
 
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+
 server:
   port: 18080
   servlet:
@@ -49,18 +52,20 @@ cors:
   allowed-origins:
     - "https://partner1.example.com"
     - "https://partner2.example.com"
+    - "http://aazur-aws.local"
 
 
 
 jwt:
   secret: "change-this-to-strong-secret-at-least-256bits"
+  issuer: help@gmail.com
   access-token-validity-seconds: 3600      # 1시간
-  refresh-token-validity-seconds: 1209600  # 14일
+  refresh-token-validity-seconds: 2592000  # 30일
 
 
 mybatis:
-  mapper-locations: classpath:/mapper/*.xml
-  type-aliases-package: com.paysmpoint.domain
+  mapper-locations: classpath*:mybatis/**/*.xml
+  type-aliases-package: com.paysmpoint.ppservice.domain
   configuration:
     map-underscore-to-camel-case: true
 

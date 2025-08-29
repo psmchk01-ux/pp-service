@@ -3,6 +3,7 @@ package com.paysmpoint.ppservice.global.util;
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
 
+import jakarta.annotation.PostConstruct;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -18,8 +19,13 @@ import java.util.Map;
 public class JwtUtils {
 
     @Value("${jwt.secret}")
-    private final String key = "change-this-to-strong-secret-at-least-256bits-change-this-to-strong-secret";
-    private final SecretKey secretKey;
+    private String key = "change-this-to-strong-secret-at-least-256bits-change-this-to-strong-secret";
+    private SecretKey secretKey;
+
+    @PostConstruct
+    void init() {
+        this.secretKey = Keys.hmacShaKeyFor(key.getBytes(StandardCharsets.UTF_8));
+    }
 
     public JwtUtils() {
         this.secretKey = Keys.hmacShaKeyFor(key.getBytes(StandardCharsets.UTF_8));
@@ -58,11 +64,27 @@ public class JwtUtils {
     }
 
 
-    public String getUsernameFromToken(String token) {
+    /** 서명 검증 후 exp 클레임을 반환 */
+    public Date getExpiration(String token) {
+        Claims claims = Jwts.parserBuilder()
+                .setSigningKey(secretKey)
+                .build()
+                .parseClaimsJws(stripBearer(token))
+                .getBody();
+        return claims.getExpiration(); // null일 수도 있음
+    }
 
+    /** 서명 검증 후 subject 클레임을 반환 */
+    public String getUsernameFromToken(String token) {
         return Jwts.parserBuilder().setSigningKey(secretKey).build()
-                .parseClaimsJws(token)
+                .parseClaimsJws(stripBearer(token))
                 .getBody().getSubject();
+    }
+
+
+    private String stripBearer(String token) {
+        if (token == null) return null;
+        return token.startsWith("Bearer ") ? token.substring(7) : token;
     }
 
 }

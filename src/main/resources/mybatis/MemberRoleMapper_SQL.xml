@@ -3,9 +3,9 @@
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="pp-service.mapper.MemberRoleMapper">
+<mapper namespace="com.paysmpoint.ppservice.mapper.MemberRoleMapper">
 
-    <resultMap id="MemberRoleResultMap" type="pp-service.domain.MemberRole">
+    <resultMap id="MemberRoleResultMap" type="com.paysmpoint.ppservice.domain.MemberRole">
         <id property="memberIdx" column="member_idx"/>
         <result property="roleIdx" column="role_idx"/>
     </resultMap>
@@ -18,7 +18,7 @@
     </select>
 
     <!-- 회원 Role 추가 -->
-    <insert id="insert" parameterType="pp-service.domain.MemberRole">
+    <insert id="insert" parameterType="com.paysmpoint.ppservice.domain.MemberRole">
         INSERT INTO member_role (member_idx, role_idx)
         VALUES (#{memberIdx}, #{roleIdx})
     </insert>

@@ -5,6 +5,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.Gson;
 import com.paysmpoint.ppservice.global.util.JwtUtils;
 import com.paysmpoint.ppservice.security.CustomUserDetails;
+import com.paysmpoint.ppservice.service.AuthTokenIssuer;
+import com.paysmpoint.ppservice.service.TokenService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -26,42 +28,35 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class ApiLoginSuccessHandler implements AuthenticationSuccessHandler {
 
-    private final JwtUtils jwtUtils;
+    private final AuthTokenIssuer authTokenIssuer;
 
     @Override
     public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response, Authentication authentication) throws IOException, ServletException {
 
         CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
 
+        var pair = authTokenIssuer.issueFor(userDetails.getMember().getMemberIdx(), userDetails.getMember().getMemberId(), userDetails.getMember().getCi(), request);
+
         Map<String, Object> claims = new HashMap<>();
         claims.put("memberId", userDetails.getMember().getMemberId());
-        claims.put("name", userDetails.getMember().getMname());
-        claims.put("email", userDetails.getMember().getEmail());
-        claims.put("phone", userDetails.getMember().getPhone());
+        claims.put("access_token", pair.accessToken());
+        claims.put("refresh_token", pair.refreshToken());
+        claims.put("access_expires_at", pair.accessExpiresAtIso());
+        claims.put("refresh_expires_at", pair.refreshExpiresAtIso());
         claims.put("roles", userDetails.getAuthorities().stream()
                 .map(GrantedAuthority::getAuthority)
                 .collect(Collectors.toList()));
 
-        String accessToken = jwtUtils.generateToken(claims, 120);
-        String refreshToken = jwtUtils.generateToken(claims, 60 * 24 * 30);
+        response.setContentType("application/json; charset=utf-8");
+        response.getWriter().print(new Gson().toJson(claims));
+        response.getWriter().close();
 
-        response.setContentType("application/json;charset=UTF-8");
-        response.setCharacterEncoding("UTF-8");
-
-        HashMap<String, Object> tokenResponse = new HashMap<>();
-        tokenResponse.put("accessToken", accessToken);
-        tokenResponse.put("refreshToken", refreshToken);
-
-        new ObjectMapper().writeValue(response.getWriter(), tokenResponse);
-
-        log.info("accessToken -> {}  refreshToken -> {}", accessToken, refreshToken);
+        log.info("accessToken -> {}  refreshToken -> {}  access_expires_at -> {}  refresh_expires_at -> {}", pair.accessToken(), pair.refreshToken(), pair.accessExpiresAtIso(), pair.refreshExpiresAtIso());
         log.info("로그인 성공 - 토큰 발급 완료 : {}", userDetails.getUsername());
 
 
         Gson gson = new Gson();
-
         String jsonStr = gson.toJson(claims);
-
         response.setContentType("application/json; charset=utf-8");
         PrintWriter printWriter = response.getWriter();
         printWriter.print(jsonStr);

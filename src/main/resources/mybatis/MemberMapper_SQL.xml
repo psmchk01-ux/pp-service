@@ -3,8 +3,8 @@
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="pp-service.mapper.MemberMapper">
-    <resultMap id="MemberResultMap" type="pp-service.domain.Member">
+<mapper namespace="com.paysmpoint.ppservice.mapper.MemberMapper">
+    <resultMap id="MemberResultMap" type="com.paysmpoint.ppservice.domain.Member">
         <id property="memberIdx" column="member_idx"/>
         <result property="partnerIdx" column="partner_idx"/>
         <result property="memberId" column="member_id"/>
@@ -53,6 +53,21 @@
     </select>
 
 
+    <!-- 회원 키 조회 (by ci) -->
+    <select id="selectIdByCi" resultType="Long">
+        SELECT member_idx FROM member WHERE ci = #{ci} LIMIT 1
+    </select>
+
+    <!-- 회원 키 조회 (by ci, ) -->
+    <select id="selectIdByCiAndMemberId" resultType="Long">
+        SELECT member_idx FROM member WHERE ci = #{ci} AND member_id = #{memberId} LIMIT 1
+    </select>
+
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="memberIdx">
+        INSERT INTO member (partner_idx, member_id, passwd, mname, email, phone, member_type, social, ci)
+        VALUES (#{partnerIdx}, #{memberId}, #{passwd}, #{mname}, #{email}, #{phone}, #{memberType}, #{social}, #{ci})
+    </insert>
 
 
 </mapper>

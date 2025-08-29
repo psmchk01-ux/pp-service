@@ -34,6 +34,18 @@ public interface MemberMapper {
     Long selectIdxById(@Param("memberId") String memberId);
 
 
+    /**
+     * 아이디 찾기 (CI)
+     */
+    Long selectIdByCi(@Param("ci") String ci);
+
+    /**
+     * 아이디 찾기 (ci, memberId)
+     */
+    Long selectIdByCiAndMemberId(@Param("ci") String ci, @Param("memberId") String memberId);
+
+
+
     List<Member> selectAll();
 
     int insert(Member member);

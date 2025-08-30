@@ -11,6 +11,10 @@
         <result property="description" column="description"/>
     </resultMap>
 
+    <select id="selectIdByName" resultType="Integer">
+        SELECT role_idx FROM role WHERE name = #{name} LIMIT 1
+    </select>
+
     <!-- 단일 Role 조회 -->
     <select id="selectById" parameterType="int" resultMap="RoleResultMap">
         SELECT * FROM role WHERE role_idx = #{roleIdx}

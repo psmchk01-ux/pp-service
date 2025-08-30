@@ -30,6 +30,7 @@ public class ConsentServiceImpl implements ConsentService {
     private final TermsAgreementMapper termsMapper;
     private final AuthTokenIssuer authTokenIssuer;
     private final PartnerMapper partnerMapper;
+    private final MemberRoleService memberRoleService;
 
 
     @Override
@@ -59,6 +60,7 @@ public class ConsentServiceImpl implements ConsentService {
             m.setSocial(false);
             memberMapper.insert(m);
             memberIdx = m.getMemberIdx();
+            memberRoleService.assignDefaultRole(memberIdx); // 권한 생성
         }
         // 2) 약관 동의 저장
         termsMapper.insert(memberIdx, req.isTerms1(), req.isTerms2(), req.isTerms3());

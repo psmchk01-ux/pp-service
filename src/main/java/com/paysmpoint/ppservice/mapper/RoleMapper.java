@@ -12,6 +12,8 @@ import java.util.Optional;
 @Mapper
 public interface RoleMapper {
 
+    Integer selectIdByName(@Param("name") String name);
+
     // 단일 Role 조회
     Optional<Role> selectByMemberId(@Param("roleIdx") Integer roleIdx);
 

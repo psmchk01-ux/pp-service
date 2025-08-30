@@ -34,8 +34,8 @@ security:
 jwt:
   secret: "change-this-to-strong-secret-at-least-256bits"
   issuer: help@gmail.com
-  access-token-validity-seconds: 3600      # 1시간
-  refresh-token-validity-seconds: 2592000  # 30일
+  access-token-validity-minutes: 60      # 1시간
+  refresh-token-validity-minutes: 43200  # 30일
 
 
 

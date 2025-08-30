@@ -2,6 +2,8 @@ package com.paysmpoint.ppservice.global.filter;
 
 import com.paysmpoint.ppservice.global.util.JwtUtils;
 import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.ExpiredJwtException;
+import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -16,6 +18,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -47,16 +50,42 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                         .map(SimpleGrantedAuthority::new)
                         .collect(Collectors.toList());
 
+                // 권한 꺼내기 (사용 X)
+//                Object raw = claims.get("roles");
+//                List<GrantedAuthority> authorities = Collections.emptyList();
+//                if (raw instanceof List<?>) {
+//                    authorities = ((List<?>) raw).stream()
+//                            .filter(Objects::nonNull)
+//                            .map(Object::toString)
+//                            .map(SimpleGrantedAuthority::new)
+//                            .toList();
+//                }
+
+
                 // 인증 객체 생성
                 Authentication authentication =
                         new UsernamePasswordAuthenticationToken(memberId, null, authorities);
+
+
+
 
                 // SecurityContext에 저장
                 SecurityContextHolder.getContext().setAuthentication(authentication);
 
                 log.info("✅ JWT 인증 성공: {}", memberId);
 
+            } catch (ExpiredJwtException e) {
+                SecurityContextHolder.clearContext();
+                log.warn("❌ JWT 만료: {}", e.getMessage());
+                response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Token expired");
+                return;
+            } catch (JwtException e) {
+                SecurityContextHolder.clearContext();
+                log.error("❌ JWT 검증 실패: {}", e.getMessage());
+                response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Invalid token");
+                return;
             } catch (Exception e) {
+                SecurityContextHolder.clearContext();
                 log.error("❌ JWT 인증 실패: {}", e.getMessage());
                 response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
                 return; // 인증 실패 시 요청 종료

@@ -12,6 +12,8 @@ public interface MemberRoleMapper {
     // 회원(memberIdx) 기반 권한 매핑 조회
     List<MemberRole> selectByMemberIdx(@Param("memberIdx") Long memberIdx);
 
+    List<String> selectRoleNamesByMember(@Param("memberIdx") Long memberIdx);
+
     // 회원에 Role 추가
     int insert(MemberRole memberRole);
 

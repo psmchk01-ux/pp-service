@@ -24,6 +24,10 @@ public class TokenValidationController {
 
         log.info("^^ req : {}", req);
 
-        return ResponseEntity.ok(validationService.validate(req));
+        TokenValidateResponse res = validationService.validate(req);
+
+        log.info("^^ token-res : {}", res.toString()    );
+
+        return ResponseEntity.ok(res);
     }
 }

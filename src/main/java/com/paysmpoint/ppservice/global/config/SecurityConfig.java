@@ -74,7 +74,7 @@ public class SecurityConfig {
                 // 외부 쇼핑몰 연동용 API 허용
                 .requestMatchers("/api/pp/token/validate").permitAll()
                 .requestMatchers("/api/pp/member/identify").permitAll()
-                .requestMatchers("/api/pp/points/query").permitAll()
+               // .requestMatchers("/api/pp/points/query").permitAll()
 
                 .anyRequest().authenticated()
         );

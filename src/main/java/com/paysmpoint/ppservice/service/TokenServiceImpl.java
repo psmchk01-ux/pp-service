@@ -26,12 +26,12 @@ public class TokenServiceImpl implements TokenService {
     private final MemberTokenMapper memberTokenMapper;
     private final JwtUtils jwtUtils;
 
-    @Value("${jwt.access-token-validity-seconds:3600}")
-    private long accessTtlSecondsFallback; // 60분 기본
+    @Value("${jwt.access-token-validity-minutes:60}")
+    private long accessTtlMinutesFallback; // 60분 기본
 
 
-    @Value("${jwt.refresh-token-validity-seconds:2592000}")
-    private long refreshTtlSecondsFallback; // 30일 기본
+    @Value("${jwt.refresh-token-validity-minutes:43200}")
+    private long refreshTtlMinutesFallback; // 30일 기본
 
 
     @Override
@@ -43,9 +43,9 @@ public class TokenServiceImpl implements TokenService {
         // 2) 만료 시각 계산 (JwtUtils에서 만료 추출 실패 시 Fallback)
         LocalDateTime now = LocalDateTime.now();
         LocalDateTime accessExp = extractExpiration(accessToken)
-                .orElse(now.plusSeconds(accessTtlSecondsFallback));
+                .orElse(now.plusMinutes(accessTtlMinutesFallback));
         LocalDateTime refreshExp = extractExpiration(refreshToken)
-                .orElse(now.plusSeconds(refreshTtlSecondsFallback));
+                .orElse(now.plusMinutes(refreshTtlMinutesFallback));
 
 
         // 3) 요청 메타데이터 수집

@@ -17,9 +17,18 @@
         WHERE member_idx = #{memberIdx}
     </select>
 
+    <select id="selectRoleNamesByMember" resultType="string">
+        SELECT r.name
+        FROM member_role mr
+                 JOIN role r ON r.role_idx = mr.role_idx
+        WHERE mr.member_idx = #{memberIdx}
+        ORDER BY r.name
+    </select>
+
+
     <!-- 회원 Role 추가 -->
     <insert id="insert" parameterType="com.paysmpoint.ppservice.domain.MemberRole">
-        INSERT INTO member_role (member_idx, role_idx)
+        INSERT IGNORE INTO member_role (member_idx, role_idx)
         VALUES (#{memberIdx}, #{roleIdx})
     </insert>
 

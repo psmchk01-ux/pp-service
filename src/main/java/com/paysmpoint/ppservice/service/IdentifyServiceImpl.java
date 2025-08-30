@@ -5,6 +5,7 @@ import com.paysmpoint.ppservice.api.dto.MemberIdentifyResponse;
 import com.paysmpoint.ppservice.domain.Member;
 import com.paysmpoint.ppservice.mapper.MemberMapper;
 import com.paysmpoint.ppservice.service.IdentifyService;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -21,25 +22,37 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class IdentifyServiceImpl implements IdentifyService {
 
-
     private final MemberMapper memberMapper;
-
+    private final AuthTokenIssuer authTokenIssuer; // 약관동의 후/회원 존재 시 토큰 발급 담당
 
     @Override
-    public MemberIdentifyResponse identify(MemberIdentifyDto req, String baseUrl) {
+    public MemberIdentifyResponse identify(MemberIdentifyDto req, String baseUrl, HttpServletRequest request) {
         MemberIdentifyResponse res = new MemberIdentifyResponse();
         try {
-            Long memberId = memberMapper.selectIdByCiAndMemberId(req.getCi(), req.getMemberId());
+            Long memberIdx = memberMapper.selectIdByCiAndMemberId(req.getCi(), req.getMemberId());
 
-            log.info("^^ IdentifyServiceImpl-memberId : {} ", memberId);
+            log.info("^^ IdentifyServiceImpl-memberIdx : {} ", memberIdx);
 
             // 회원 존재 (토큰 발급)
-            if (memberId != null) {
+            if (memberIdx != null) {
+                var pair = authTokenIssuer.issueFor(memberIdx, req.getMemberId(), req.getCi(), request);
+
                 res.setStatus("EXISTING");
-                res.setMemberId(String.valueOf(memberId));
+                res.setMemberIdx(String.valueOf(memberIdx));
+                res.setMemberId(req.getMemberId());
+                res.setMname(req.getMname());
+                res.setEmail(req.getEmail());
+                res.setPhone(req.getPhone());
+
                 // !!!!! 회원 정보가 있다면 토큰 발급한다. (구현 해야함)
+                res.setAccessToken(pair.accessToken());
+                res.setRefreshToken(pair.refreshToken());
+                res.setAccessExpiresAt(pair.accessExpiresAtIso());
+                res.setRefreshExpiresAt(pair.refreshExpiresAtIso());
+
                 return res;
             }
+
             // 미존재 → 동의 필요 (동의 화면 제공 , basUrl)
             String consentUrl = buildConsentUrl(baseUrl, req);
             res.setStatus("NEW_NEEDS_CONSENT");

@@ -22,9 +22,9 @@ public class MemberIdentifyController {
     private final IdentifyService identifyService;
 
     @PostMapping("/identify")
-    public ResponseEntity<MemberIdentifyResponse> identify(@RequestBody MemberIdentifyDto req, HttpServletRequest request) {
+    public ResponseEntity<MemberIdentifyResponse> identify(@RequestBody MemberIdentifyDto dto, HttpServletRequest request) {
 
-        log.info("^^ req : {} ", req);
+        log.info("^^ identify-dto : {} ", dto);
 
         String baseUrl = String.format("%s://%s", request.getScheme(), request.getServerName());
         int port = request.getServerPort();
@@ -33,7 +33,7 @@ public class MemberIdentifyController {
         log.info("^^ identify-baseUrl : {} ", baseUrl);
 
 
-        MemberIdentifyResponse res = identifyService.identify(req, baseUrl);
+        MemberIdentifyResponse res = identifyService.identify(dto, baseUrl, request);
 
         log.info("^^ identify-res : {} ", res.toString());
 
